@@ -35,7 +35,7 @@ def print_list(data:list, limit:int=80):
 def replace_char_at(string:str, index:int, replacement:str) -> str:
     return string[:index] + replacement + string[index + 1:]
 
-DIRS4 = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+DIRS4 = [(-1, 0), (0, 1), (1, 0), (0, -1)] # N, E, S, W
 DIRS8 = DIRS4 + [(-1, -1), (-1, 1), (1, -1), (1, 1)]
 
 def ints(line:str) -> list[int]:
