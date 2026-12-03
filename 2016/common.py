@@ -2,13 +2,18 @@ import heapq
 import re
 from collections import deque
 from itertools import count
-from typing import Callable, Hashable, Iterable, Iterator
+from pathlib import Path
+from typing import Callable, Hashable, Iterator
 
 def get_input_lines(filename:str) -> list:
+    if not filename.startswith('/'):
+        filename = Path(__file__).parent / filename
     input = open(filename, 'r')
     return [line.strip() for line in input.readlines()]
 
 def get_input_lines_as_grid(filename:str) -> list:
+    if not filename.startswith('/'):
+        filename = Path(__file__).parent / filename
     input = open(filename, 'r')
     return [list(line.strip()) for line in input.readlines()]
 

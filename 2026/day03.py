@@ -1,4 +1,3 @@
-from pathlib import Path
 from common import get_input_lines_as_grid, grid_get
 
 def count_squares_from(row:int, col:int, forest:list[str]) -> int:
@@ -39,7 +38,7 @@ def part2(forest:list[str]) -> int:
     return count_squares(forest, True)
 
 def main():
-    forest = get_input_lines_as_grid(Path(__file__).parent / 'day03.txt')
+    forest = get_input_lines_as_grid('day03.txt')
 
     print(f'Part 1: {part1(forest)}')
     print(f'Part 2: {part2(forest)}')
