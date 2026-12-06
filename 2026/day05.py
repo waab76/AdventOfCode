@@ -22,12 +22,10 @@ def reachable(value:int, steps_left:int) -> frozenset[int]:
     return frozenset(result)
 
 def part1() -> int:
-    possible = reachable(0, 3)
-    return sum(possible)
+    return sum(reachable(0, 3))
 
 def part2() -> int:
-    seen = bfs(0, lambda val: (result for b in buttons if (result := b(val)) < 10000))
-    return sum(seen)
+    return sum(bfs(0, lambda val: (result for b in buttons if (result := b(val)) < 10000)))
 
 def main():
     print(f'Part 1: {part1()}')
