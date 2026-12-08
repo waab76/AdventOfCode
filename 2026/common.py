@@ -43,8 +43,9 @@ def replace_char_at(string:str, index:int, replacement:str) -> str:
 DIRS4 = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 DIRS8 = DIRS4 + [(-1, -1), (-1, 1), (1, -1), (1, 1)]
 
-def ints(line:str) -> list[int]:
-    return [int(n) for n in re.findall(r'-?\d+', line)]
+def ints(line:str, signed:bool=True) -> list[int]:
+    pattern = r'-?\d+' if signed else r'\d+'
+    return [int(n) for n in re.findall(pattern, line)]
 
 def in_bounds(grid:list, row:int, col:int) -> bool:
     return 0 <= row < len(grid) and 0 <= col < len(grid[row])
