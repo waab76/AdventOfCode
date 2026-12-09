@@ -5,6 +5,15 @@ RIGHT_CONN, RIGHT_BLOCK = '-J7', '#|FL'
 DOWN_CONN, DOWN_BLOCK = '|JL', '#-7F'
 LEFT_CONN, LEFT_BLOCK = '-FL', '#|J7'
 
+TIMES = {
+    '|': 2,
+    '-': 3,
+    'F': 5,
+    '7': 7,
+    'L': 11,
+    'J': 13
+}
+
 def populate_board(board:list[str])->list:
     to_check = set()
 
@@ -48,17 +57,24 @@ def populate_board(board:list[str])->list:
     return board
 
 def part1(board:list) -> int:
-    return 0
+    print_time = 0
+    for row in range(len(board)):
+        for col in range(len(board[0])):
+            trace = board[row][col]
+            print_time += TIMES.get(trace, 0) * (1 + row + 1000 * col)
+    return print_time
 
-def part2() -> int:
-    return 0
+def part2(board:list) -> int:
+    # Fill the remainder of the board such that it creates a single closed loop
+    
+    return part1(board)
 
 def main():
     board = get_input_lines_as_grid('day09.txt')
     board = populate_board(board)
 
     print(f'Part 1: {part1(board)}')
-    print(f'Part 2: {part2()}')
+    print(f'Part 2: {part2(board)}')
 
 if __name__ == '__main__':
     main()
